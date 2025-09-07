@@ -1,0 +1,14 @@
+[Unit]
+Description=Next Bin Service
+Wants=network.target
+After=network.target
+Before=multi-user.target
+
+[Service]
+Type=simple
+User=james
+ExecStart=/home/james/bin/python /home/james/nextbin.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
